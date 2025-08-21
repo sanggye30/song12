@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>뮤직뱅크 | AI 작사가</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <span class="brand-mark">♪</span>
+                <span class="brand-name">뮤직뱅크</span>
+            </div>
+            <nav class="header-actions">
+                <a class="gh-link" href="https://ai.google.dev/" target="_blank" rel="noreferrer">Gemini</a>
+                <a class="gh-link" href="https://www.suno.ai/" target="_blank" rel="noreferrer">SUNO</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card key-card">
+            <h2 class="card-title">API 키 관리</h2>
+            <p class="card-desc">Google Gemini API 키를 입력하고 저장하세요. 로컬에 안전하게 저장되어 다음 방문 시 자동으로 복원됩니다.</p>
+            <div class="key-row">
+                <label for="apiKey" class="visually-hidden">Gemini API Key</label>
+                <input id="apiKey" type="password" placeholder="예: AIza... (Gemini API Key)" autocomplete="off" />
+                <button id="saveKeyBtn" class="btn btn-secondary">저장</button>
+            </div>
+            <div class="key-meta">
+                <span id="keyStatus" class="muted">미저장</span>
+                <button id="toggleKeyBtn" class="link-btn" aria-label="API 키 보기/숨기기">표시</button>
+                <button id="clearKeyBtn" class="link-btn danger" aria-label="API 키 삭제">삭제</button>
+            </div>
+        </section>
+
+        <section class="card input-card">
+            <h2 class="card-title">가사 생성</h2>
+            <p class="card-desc">주제나 키워드를 입력하면, Gemini <strong>gemini-2.5-flash-preview-05-20</strong> 모델이 가사와 SUNO용 스타일을 제안합니다.</p>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="topic">주제 / 내용</label>
+                    <textarea id="topic" rows="6" placeholder="예: 여름 바닷가에서 느낀 설렘, 시티팝 분위기, 청량하고 낭만적인 느낌"></textarea>
+                </div>
+                <div class="options">
+                    <div class="form-field">
+                        <label for="length">가사 길이</label>
+                        <select id="length">
+                            <option value="short">짧게</option>
+                            <option value="medium" selected>중간</option>
+                            <option value="long">길게</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="language">가사 언어</label>
+                        <select id="language">
+                            <option value="ko" selected>한국어</option>
+                            <option value="en">영어</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button id="generateBtn" class="btn btn-primary">
+                    <span class="btn-label">가사 생성</span>
+                    <span class="spinner" aria-hidden="true"></span>
+                </button>
+            </div>
+            <p id="errorText" class="error-text" role="alert" aria-live="polite"></p>
+        </section>
+
+        <section class="card output-card">
+            <h2 class="card-title">결과</h2>
+            <div class="output-grid">
+                <div class="output-block">
+                    <div class="output-header">
+                        <h3>SUNO 스타일 / 프롬프트</h3>
+                        <div class="output-actions">
+                            <button id="copyStyleBtn" class="btn btn-ghost">복사</button>
+                        </div>
+                    </div>
+                    <textarea id="styleOutput" class="mono" rows="8" readonly placeholder="Suno에 붙여넣기 좋은 스타일/프롬프트가 여기에 표시됩니다."></textarea>
+                </div>
+                <div class="output-block">
+                    <div class="output-header">
+                        <h3>SUNO 가사 (Lyrics)</h3>
+                        <div class="output-actions">
+                            <button id="copyLyricsBtn" class="btn btn-ghost">복사</button>
+                        </div>
+                    </div>
+                    <textarea id="lyricsOutput" class="mono" rows="16" readonly placeholder="Suno의 Lyrics 입력칸에 그대로 붙여넣으세요."></textarea>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer container">
+        <small class="muted">© 2025 뮤직뱅크 — Gemini 기반 가사 생성 도구. 개인 키는 브라우저 로컬에만 저장됩니다.</small>
+    </footer>
+
+    <script src="script.js"></script>
+    <noscript>이 사이트는 JavaScript가 필요합니다. 브라우저 설정에서 활성화해 주세요.</noscript>
+</body>
+</html>
+
